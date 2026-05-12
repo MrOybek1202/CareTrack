@@ -1,0 +1,6 @@
+{
+  "name": "CareTrack Clinic",
+  "description": "A comprehensive Medical Records Management System for multi-specialty clinics, featuring doctor, patient, and diagnosis management with role-based access control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
