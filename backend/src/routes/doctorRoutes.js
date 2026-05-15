@@ -1,12 +1,20 @@
 import express from 'express';
-import { getDoctors, createDoctor, updateDoctor, deleteDoctor } from '../controllers/doctorController.js';
-import { authenticate, authorize } from '../middleware/authMiddleware.js';
+import {
+  createDoctor,
+  deleteDoctor,
+  getDoctorById,
+  getDoctors,
+  updateDoctor
+} from '../controllers/doctorController.js';
+import { protect } from '../middleware/authMiddleware.js';
+import { allowRoles } from '../middleware/roleMiddleware.js';
 
 const router = express.Router();
 
-router.get('/', authenticate, getDoctors);
-router.post('/', authenticate, authorize(['Admin']), createDoctor);
-router.put('/:id', authenticate, authorize(['Admin']), updateDoctor);
-router.delete('/:id', authenticate, authorize(['Admin']), deleteDoctor);
+router.get('/', protect, getDoctors);
+router.get('/:id', protect, getDoctorById);
+router.post('/', protect, allowRoles('admin'), createDoctor);
+router.put('/:id', protect, allowRoles('admin'), updateDoctor);
+router.delete('/:id', protect, allowRoles('admin'), deleteDoctor);
 
 export default router;

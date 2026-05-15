@@ -1,35 +1,33 @@
 import jwt from 'jsonwebtoken';
+import { users } from '../data/mockDb.js';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'caretrack_secret_key';
 
-export const authenticate = (req, res, next) => {
+export const protect = (req, res, next) => {
   const authHeader = req.headers.authorization;
-  
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    return res.status(401).json({ message: 'Authentication required' });
-  }
 
-  const token = authHeader.split(' ')[1];
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return res.status(401).json({ message: 'Not authorized, token missing' });
+  }
 
   try {
+    const token = authHeader.split(' ')[1];
     const decoded = jwt.verify(token, JWT_SECRET);
-    req.user = decoded;
+    const user = users.find((item) => item.id === decoded.id);
+
+    if (!user) {
+      return res.status(401).json({ message: 'Not authorized, user not found' });
+    }
+
+    req.user = {
+      id: user.id,
+      fullName: user.fullName,
+      email: user.email,
+      role: user.role
+    };
+
     next();
   } catch (error) {
-    return res.status(401).json({ message: 'Invalid or expired token' });
+    return res.status(401).json({ message: 'Not authorized, token invalid' });
   }
-};
-
-export const authorize = (roles = []) => {
-  return (req, res, next) => {
-    if (!req.user) {
-      return res.status(401).json({ message: 'Authentication required' });
-    }
-
-    if (roles.length && !roles.includes(req.user.role)) {
-      return res.status(403).json({ message: 'Forbidden: Insufficient permissions' });
-    }
-
-    next();
-  };
 };

@@ -1,22 +1,91 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 
-  --color-natural-primary: #4C7C70;
-  --color-natural-bg: #F8FAF9;
-  --color-natural-border: #E8EAE8;
-  --color-natural-text-dark: #1A1E1E;
-  --color-natural-text-muted: #5C6666;
-  --color-natural-text-light: #A0ACAC;
-  --color-natural-accent: #FDF9F3;
-  --color-natural-accent-border: #F0E6D2;
+  --color-background: #f7f9fb;
+  --color-surface: #f7f9fb;
+  --color-surface-slate: #F8FAFC;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f2f4f6;
+  --color-surface-container: #eceef0;
+  --color-surface-container-high: #e6e8ea;
+  --color-surface-container-highest: #e0e3e5;
+  --color-on-surface: #191c1e;
+  --color-on-surface-variant: #434655;
+  --color-outline: #737686;
+  --color-outline-variant: #c3c6d7;
+  --color-primary: #004ac6;
+  --color-primary-container: #2563eb;
+  --color-on-primary: #ffffff;
+  --color-primary-fixed: #dbe1ff;
+  --color-on-primary-fixed: #00174b;
+  --color-secondary: #006c49;
+  --color-secondary-container: #6cf8bb;
+  --color-on-secondary-container: #00714d;
+  --color-tertiary: #3e3fcc;
+  --color-tertiary-container: #585be6;
+  --color-tertiary-fixed: #e1e0ff;
+  --color-tertiary-fixed-dim: #c0c1ff;
+  --color-on-tertiary: #ffffff;
+  --color-on-tertiary-container: #f1eeff;
+  --color-on-tertiary-fixed: #07006c;
+  --color-on-tertiary-fixed-variant: #2f2ebe;
+  --color-primary-fixed-dim: #b4c5ff;
+  --color-on-primary-container: #eeefff;
+  --color-on-primary-fixed-variant: #003ea8;
+  --color-secondary-fixed: #6ffbbe;
+  --color-secondary-fixed-dim: #4edea3;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-fixed: #002113;
+  --color-on-secondary-fixed-variant: #005236;
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-indicator-emerald: #10B981;
+  --color-widget-gradient-start: #22D3EE;
+  --color-widget-gradient-end: #6366F1;
+  --color-text-dark: #1E293B;
 }
 
 @layer base {
+  * {
+    box-sizing: border-box;
+  }
+
   body {
-    @apply font-sans bg-[--color-natural-bg] text-[--color-natural-text-dark] antialiased;
+    @apply min-h-screen bg-background font-sans text-on-surface antialiased;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    @apply transition;
+  }
+}
+
+@layer components {
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .surface-card {
+    @apply rounded-[2rem] bg-surface-container-lowest shadow-sm;
+  }
+
+  .pill-input {
+    @apply rounded-full border-0 bg-surface-container-low px-5 py-4 font-semibold text-on-surface outline-none focus:bg-white focus:ring-2 focus:ring-primary/20;
   }
 }

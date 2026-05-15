@@ -1,82 +1,671 @@
-import { v4 as uuidv4 } from 'uuid';
-import bcrypt from 'bcryptjs';
+import bcrypt from 'bcryptjs'
 
-// In-memory data store for the starter project
 export const users = [
-  {
-    id: uuidv4(),
-    fullName: 'System Admin',
-    email: 'admin@caretrack.com',
-    password: await bcrypt.hash('admin123', 10),
-    role: 'Admin'
-  },
-  {
-    id: uuidv4(),
-    fullName: 'Dr. Sarah Connor',
-    email: 'clinician@caretrack.com',
-    password: await bcrypt.hash('clinician123', 10),
-    role: 'Clinician'
-  },
-  {
-    id: uuidv4(),
-    fullName: 'John Doe',
-    email: 'receptionist@caretrack.com',
-    password: await bcrypt.hash('receptionist123', 10),
-    role: 'Receptionist'
-  }
-];
+	{
+		id: 'user-1',
+		fullName: 'Amina Karimova',
+		email: 'admin@caretrack.com',
+		password: await bcrypt.hash('admin123', 10),
+		role: 'admin',
+	},
+	{
+		id: 'user-2',
+		fullName: 'Dr. Daniel Brooks',
+		email: 'clinician@caretrack.com',
+		password: await bcrypt.hash('clinician123', 10),
+		role: 'clinician',
+	},
+	{
+		id: 'user-3',
+		fullName: 'Maya Chen',
+		email: 'reception@caretrack.com',
+		password: await bcrypt.hash('reception123', 10),
+		role: 'receptionist',
+	},
+]
 
 export const doctors = [
-  {
-    id: uuidv4(),
-    fullName: 'Dr. Sarah Connor',
-    specialization: 'Cardiology',
-    department: 'Heart Center',
-    contactInfo: 'sarah.connor@caretrack.com'
-  },
-  {
-    id: uuidv4(),
-    fullName: 'Dr. Gregory House',
-    specialization: 'Diagnostic Medicine',
-    department: 'Internal Medicine',
-    contactInfo: 'g.house@caretrack.com'
-  }
-];
+	{
+		id: 'doctor-1',
+		fullName: 'Dr. Daniel Brooks',
+		specialization: 'Interventional Cardiology',
+		department: 'Cardiology',
+		contactInfo: 'daniel.brooks@caretrack.com',
+		avatar: 'DB',
+	},
+	{
+		id: 'doctor-2',
+		fullName: 'Dr. Sofia Ramirez',
+		specialization: 'Clinical Neurology',
+		department: 'Neurology',
+		contactInfo: 'sofia.ramirez@caretrack.com',
+		avatar: 'SR',
+	},
+	{
+		id: 'doctor-3',
+		fullName: 'Dr. Ethan Morgan',
+		specialization: 'General Dermatology',
+		department: 'Dermatology',
+		contactInfo: 'ethan.morgan@caretrack.com',
+		avatar: 'EM',
+	},
+	{
+		id: 'doctor-4',
+		fullName: 'Dr. Priya Shah',
+		specialization: 'Sports Orthopedics',
+		department: 'Orthopedics',
+		contactInfo: 'priya.shah@caretrack.com',
+		avatar: 'PS',
+	},
+	{
+		id: 'doctor-5',
+		fullName: 'Dr. Malik Johnson',
+		specialization: 'Pediatric Medicine',
+		department: 'Pediatrics',
+		contactInfo: 'malik.johnson@caretrack.com',
+		avatar: 'MJ',
+	},
+	{
+		id: 'doctor-6',
+		fullName: 'Dr. Helena Fischer',
+		specialization: 'Heart Failure Care',
+		department: 'Cardiology',
+		contactInfo: 'helena.fischer@caretrack.com',
+		avatar: 'HF',
+	},
+	{
+		id: 'doctor-7',
+		fullName: 'Dr. Omar Aziz',
+		specialization: 'Epilepsy Care',
+		department: 'Neurology',
+		contactInfo: 'omar.aziz@caretrack.com',
+		avatar: 'OA',
+	},
+	{
+		id: 'doctor-8',
+		fullName: 'Dr. Laura Bennett',
+		specialization: 'Adolescent Pediatrics',
+		department: 'Pediatrics',
+		contactInfo: 'laura.bennett@caretrack.com',
+		avatar: 'LB',
+	},
+].map((doctor, index) => ({
+	availability:
+		index % 3 === 2
+			? 'In Consultation'
+			: index % 3 === 1
+				? 'On Call'
+				: 'Available Today',
+	experience: `${6 + index} years`,
+	phone: `+1 555-02${String(index + 1).padStart(2, '0')}`,
+	status: index % 5 === 4 ? 'On Leave' : 'Active',
+	...doctor,
+}))
 
 export const patients = [
-  {
-    id: uuidv4(),
-    fullName: 'James T. Kirk',
-    age: 35,
-    gender: 'Male',
-    phone: '555-0101',
-    assignedDoctorId: doctors[0].id
-  },
-  {
-    id: uuidv4(),
-    fullName: 'Ellen Ripley',
-    age: 42,
-    gender: 'Female',
-    phone: '555-0102',
-    assignedDoctorId: doctors[1].id
-  }
-];
+	{
+		id: 'patient-1',
+		fullName: 'Liam Carter',
+		age: 34,
+		gender: 'Male',
+		phone: '+1 555-0101',
+		emergencyContact: 'Nora Carter, +1 555-2101',
+		assignedDoctorId: 'doctor-1',
+		avatar: 'LC',
+	},
+	{
+		id: 'patient-2',
+		fullName: 'Mia Smith',
+		age: 29,
+		gender: 'Female',
+		phone: '+1 555-0102',
+		emergencyContact: 'Olivia Smith, +1 555-2102',
+		assignedDoctorId: 'doctor-2',
+		avatar: 'MS',
+	},
+	{
+		id: 'patient-3',
+		fullName: 'Emily Parker',
+		age: 41,
+		gender: 'Female',
+		phone: '+1 555-0103',
+		emergencyContact: 'James Parker, +1 555-2103',
+		assignedDoctorId: 'doctor-3',
+		avatar: 'EP',
+	},
+	{
+		id: 'patient-4',
+		fullName: 'Noah Williams',
+		age: 52,
+		gender: 'Male',
+		phone: '+1 555-0104',
+		emergencyContact: 'Grace Williams, +1 555-2104',
+		assignedDoctorId: 'doctor-4',
+		avatar: 'NW',
+	},
+	{
+		id: 'patient-5',
+		fullName: 'Ava Thompson',
+		age: 8,
+		gender: 'Female',
+		phone: '+1 555-0105',
+		emergencyContact: 'Sophie Thompson, +1 555-2105',
+		assignedDoctorId: 'doctor-5',
+		avatar: 'AT',
+	},
+	{
+		id: 'patient-6',
+		fullName: 'Lucas Brown',
+		age: 63,
+		gender: 'Male',
+		phone: '+1 555-0106',
+		emergencyContact: 'Emma Brown, +1 555-2106',
+		assignedDoctorId: 'doctor-6',
+		avatar: 'LB',
+	},
+	{
+		id: 'patient-7',
+		fullName: 'Isabella Garcia',
+		age: 47,
+		gender: 'Female',
+		phone: '+1 555-0107',
+		emergencyContact: 'Mateo Garcia, +1 555-2107',
+		assignedDoctorId: 'doctor-7',
+		avatar: 'IG',
+	},
+	{
+		id: 'patient-8',
+		fullName: 'Oliver Martinez',
+		age: 13,
+		gender: 'Male',
+		phone: '+1 555-0108',
+		emergencyContact: 'Elena Martinez, +1 555-2108',
+		assignedDoctorId: 'doctor-8',
+		avatar: 'OM',
+	},
+	{
+		id: 'patient-9',
+		fullName: 'Sophia Wilson',
+		age: 38,
+		gender: 'Female',
+		phone: '+1 555-0109',
+		emergencyContact: 'Henry Wilson, +1 555-2109',
+		assignedDoctorId: 'doctor-1',
+		avatar: 'SW',
+	},
+	{
+		id: 'patient-10',
+		fullName: 'Ethan Davis',
+		age: 56,
+		gender: 'Male',
+		phone: '+1 555-0110',
+		emergencyContact: 'Ruby Davis, +1 555-2110',
+		assignedDoctorId: 'doctor-4',
+		avatar: 'ED',
+	},
+	{
+		id: 'patient-11',
+		fullName: 'Charlotte Miller',
+		age: 72,
+		gender: 'Female',
+		phone: '+1 555-0111',
+		emergencyContact: 'Evelyn Miller, +1 555-2111',
+		assignedDoctorId: 'doctor-6',
+		avatar: 'CM',
+	},
+	{
+		id: 'patient-12',
+		fullName: 'Benjamin Lee',
+		age: 31,
+		gender: 'Male',
+		phone: '+1 555-0112',
+		emergencyContact: 'Hannah Lee, +1 555-2112',
+		assignedDoctorId: 'doctor-3',
+		avatar: 'BL',
+	},
+	{
+		id: 'patient-13',
+		fullName: 'Amelia Anderson',
+		age: 25,
+		gender: 'Female',
+		phone: '+1 555-0113',
+		emergencyContact: 'Jack Anderson, +1 555-2113',
+		assignedDoctorId: 'doctor-2',
+		avatar: 'AA',
+	},
+	{
+		id: 'patient-14',
+		fullName: 'Henry Taylor',
+		age: 67,
+		gender: 'Male',
+		phone: '+1 555-0114',
+		emergencyContact: 'Alice Taylor, +1 555-2114',
+		assignedDoctorId: 'doctor-1',
+		avatar: 'HT',
+	},
+	{
+		id: 'patient-15',
+		fullName: 'Harper Moore',
+		age: 19,
+		gender: 'Female',
+		phone: '+1 555-0115',
+		emergencyContact: 'Diane Moore, +1 555-2115',
+		assignedDoctorId: 'doctor-8',
+		avatar: 'HM',
+	},
+	{
+		id: 'patient-16',
+		fullName: 'Alexander Jackson',
+		age: 45,
+		gender: 'Male',
+		phone: '+1 555-0116',
+		emergencyContact: 'Laura Jackson, +1 555-2116',
+		assignedDoctorId: 'doctor-7',
+		avatar: 'AJ',
+	},
+	{
+		id: 'patient-17',
+		fullName: 'Evelyn White',
+		age: 5,
+		gender: 'Female',
+		phone: '+1 555-0117',
+		emergencyContact: 'Ryan White, +1 555-2117',
+		assignedDoctorId: 'doctor-5',
+		avatar: 'EW',
+	},
+	{
+		id: 'patient-18',
+		fullName: 'Daniel Harris',
+		age: 58,
+		gender: 'Male',
+		phone: '+1 555-0118',
+		emergencyContact: 'Paula Harris, +1 555-2118',
+		assignedDoctorId: 'doctor-4',
+		avatar: 'DH',
+	},
+	{
+		id: 'patient-19',
+		fullName: 'Scarlett Martin',
+		age: 36,
+		gender: 'Female',
+		phone: '+1 555-0119',
+		emergencyContact: 'Peter Martin, +1 555-2119',
+		assignedDoctorId: 'doctor-3',
+		avatar: 'SM',
+	},
+	{
+		id: 'patient-20',
+		fullName: 'Matthew Clark',
+		age: 61,
+		gender: 'Male',
+		phone: '+1 555-0120',
+		emergencyContact: 'Anna Clark, +1 555-2120',
+		assignedDoctorId: 'doctor-6',
+		avatar: 'MC',
+	},
+].map((patient, index) => {
+	const assignedDoctor = doctors.find(
+		doctor => doctor.id === patient.assignedDoctorId,
+	)
+	const statuses = ['Active', 'Critical', 'Recovering', 'Discharged']
+	const bloodGroups = ['A+', 'O+', 'B+', 'AB+', 'A-', 'O-']
+
+	return {
+		email: `${patient.fullName.toLowerCase().replaceAll(' ', '.')}@example.com`,
+		bloodGroup: bloodGroups[index % bloodGroups.length],
+		allergies:
+			index % 4 === 0
+				? 'Penicillin'
+				: index % 4 === 1
+					? 'Seasonal pollen'
+					: 'None reported',
+		address: `${100 + index} Wellness Avenue`,
+		status: statuses[index % statuses.length],
+		disease: 'General follow-up',
+		requiredDepartment: assignedDoctor?.department || 'General Medicine',
+		...patient,
+	}
+})
 
 export const diagnoses = [
-  {
-    id: uuidv4(),
-    icdCode: 'I10',
-    description: 'Essential (primary) hypertension',
-    severity: 'Moderate',
-    patientId: patients[0].id,
-    date: new Date().toISOString()
-  },
-  {
-    id: uuidv4(),
-    icdCode: 'J00',
-    description: 'Acute nasopharyngitis [common cold]',
-    severity: 'Mild',
-    patientId: patients[1].id,
-    date: new Date().toISOString()
-  }
-];
+	{
+		id: 'diagnosis-1',
+		icdCode: 'I10',
+		description: 'Essential hypertension',
+		severity: 'Medium',
+		patientId: 'patient-1',
+		createdAt: '2026-05-12T09:15:00.000Z',
+	},
+	{
+		id: 'diagnosis-2',
+		icdCode: 'G43.9',
+		description: 'Migraine without status migrainosus',
+		severity: 'Medium',
+		patientId: 'patient-2',
+		createdAt: '2026-05-11T13:40:00.000Z',
+	},
+	{
+		id: 'diagnosis-3',
+		icdCode: 'L20.9',
+		description: 'Atopic dermatitis flare',
+		severity: 'Low',
+		patientId: 'patient-3',
+		createdAt: '2026-05-10T10:30:00.000Z',
+	},
+	{
+		id: 'diagnosis-4',
+		icdCode: 'M17.1',
+		description: 'Primary osteoarthritis of knee',
+		severity: 'Medium',
+		patientId: 'patient-4',
+		createdAt: '2026-05-08T16:10:00.000Z',
+	},
+	{
+		id: 'diagnosis-5',
+		icdCode: 'J06.9',
+		description: 'Acute upper respiratory infection',
+		severity: 'Low',
+		patientId: 'patient-5',
+		createdAt: '2026-05-06T08:45:00.000Z',
+	},
+	{
+		id: 'diagnosis-6',
+		icdCode: 'I50.9',
+		description: 'Heart failure, unspecified',
+		severity: 'High',
+		patientId: 'patient-6',
+		createdAt: '2026-05-12T07:20:00.000Z',
+	},
+	{
+		id: 'diagnosis-7',
+		icdCode: 'G40.9',
+		description: 'Epilepsy, unspecified',
+		severity: 'High',
+		patientId: 'patient-7',
+		createdAt: '2026-05-11T11:05:00.000Z',
+	},
+	{
+		id: 'diagnosis-8',
+		icdCode: 'J45.909',
+		description: 'Asthma, uncomplicated',
+		severity: 'Medium',
+		patientId: 'patient-8',
+		createdAt: '2026-05-10T12:25:00.000Z',
+	},
+	{
+		id: 'diagnosis-9',
+		icdCode: 'E78.5',
+		description: 'Hyperlipidemia',
+		severity: 'Medium',
+		patientId: 'patient-9',
+		createdAt: '2026-05-08T14:00:00.000Z',
+	},
+	{
+		id: 'diagnosis-10',
+		icdCode: 'S83.2',
+		description: 'Meniscus tear after sports injury',
+		severity: 'Medium',
+		patientId: 'patient-10',
+		createdAt: '2026-05-06T10:35:00.000Z',
+	},
+	{
+		id: 'diagnosis-11',
+		icdCode: 'I21.9',
+		description: 'Acute myocardial infarction',
+		severity: 'High',
+		patientId: 'patient-11',
+		createdAt: '2026-05-12T15:30:00.000Z',
+	},
+	{
+		id: 'diagnosis-12',
+		icdCode: 'L70.0',
+		description: 'Acne vulgaris',
+		severity: 'Low',
+		patientId: 'patient-12',
+		createdAt: '2026-05-11T09:45:00.000Z',
+	},
+	{
+		id: 'diagnosis-13',
+		icdCode: 'R42',
+		description: 'Dizziness and giddiness',
+		severity: 'Low',
+		patientId: 'patient-13',
+		createdAt: '2026-05-10T17:00:00.000Z',
+	},
+	{
+		id: 'diagnosis-14',
+		icdCode: 'I48.91',
+		description: 'Atrial fibrillation',
+		severity: 'High',
+		patientId: 'patient-14',
+		createdAt: '2026-05-08T09:15:00.000Z',
+	},
+	{
+		id: 'diagnosis-15',
+		icdCode: 'H66.90',
+		description: 'Otitis media, unspecified',
+		severity: 'Low',
+		patientId: 'patient-15',
+		createdAt: '2026-05-06T15:05:00.000Z',
+	},
+	{
+		id: 'diagnosis-16',
+		icdCode: 'G47.00',
+		description: 'Insomnia, unspecified',
+		severity: 'Low',
+		patientId: 'patient-16',
+		createdAt: '2026-05-12T12:05:00.000Z',
+	},
+	{
+		id: 'diagnosis-17',
+		icdCode: 'B34.9',
+		description: 'Viral infection, unspecified',
+		severity: 'Low',
+		patientId: 'patient-17',
+		createdAt: '2026-05-11T08:30:00.000Z',
+	},
+	{
+		id: 'diagnosis-18',
+		icdCode: 'M54.5',
+		description: 'Low back pain',
+		severity: 'Medium',
+		patientId: 'patient-18',
+		createdAt: '2026-05-10T13:10:00.000Z',
+	},
+	{
+		id: 'diagnosis-19',
+		icdCode: 'L50.9',
+		description: 'Urticaria, unspecified',
+		severity: 'Low',
+		patientId: 'patient-19',
+		createdAt: '2026-05-08T11:50:00.000Z',
+	},
+	{
+		id: 'diagnosis-20',
+		icdCode: 'I25.10',
+		description: 'Atherosclerotic heart disease',
+		severity: 'High',
+		patientId: 'patient-20',
+		createdAt: '2026-05-06T16:45:00.000Z',
+	},
+	{
+		id: 'diagnosis-21',
+		icdCode: 'R07.9',
+		description: 'Chest pain, unspecified',
+		severity: 'High',
+		patientId: 'patient-1',
+		createdAt: '2026-04-28T11:00:00.000Z',
+	},
+	{
+		id: 'diagnosis-22',
+		icdCode: 'G44.209',
+		description: 'Tension-type headache',
+		severity: 'Low',
+		patientId: 'patient-2',
+		createdAt: '2026-04-21T12:20:00.000Z',
+	},
+	{
+		id: 'diagnosis-23',
+		icdCode: 'L30.9',
+		description: 'Dermatitis, unspecified',
+		severity: 'Low',
+		patientId: 'patient-3',
+		createdAt: '2026-04-19T14:20:00.000Z',
+	},
+	{
+		id: 'diagnosis-24',
+		icdCode: 'M25.561',
+		description: 'Pain in right knee',
+		severity: 'Medium',
+		patientId: 'patient-4',
+		createdAt: '2026-04-16T09:30:00.000Z',
+	},
+	{
+		id: 'diagnosis-25',
+		icdCode: 'R50.9',
+		description: 'Fever, unspecified',
+		severity: 'Medium',
+		patientId: 'patient-5',
+		createdAt: '2026-04-12T17:45:00.000Z',
+	},
+	{
+		id: 'diagnosis-26',
+		icdCode: 'I11.0',
+		description: 'Hypertensive heart disease with heart failure',
+		severity: 'High',
+		patientId: 'patient-6',
+		createdAt: '2026-04-10T08:15:00.000Z',
+	},
+	{
+		id: 'diagnosis-27',
+		icdCode: 'G45.9',
+		description: 'Transient cerebral ischemic attack',
+		severity: 'High',
+		patientId: 'patient-7',
+		createdAt: '2026-04-06T15:35:00.000Z',
+	},
+	{
+		id: 'diagnosis-28',
+		icdCode: 'Z00.129',
+		description: 'Routine child health examination',
+		severity: 'Low',
+		patientId: 'patient-8',
+		createdAt: '2026-04-02T10:10:00.000Z',
+	},
+	{
+		id: 'diagnosis-29',
+		icdCode: 'E11.9',
+		description: 'Type 2 diabetes mellitus without complications',
+		severity: 'Medium',
+		patientId: 'patient-9',
+		createdAt: '2026-03-25T13:05:00.000Z',
+	},
+	{
+		id: 'diagnosis-30',
+		icdCode: 'S52.501A',
+		description: 'Fracture of lower end of right radius',
+		severity: 'High',
+		patientId: 'patient-10',
+		createdAt: '2026-03-20T18:25:00.000Z',
+	},
+]
+
+// Simple schedules and appointments structures for synchronization
+export const schedules = [
+	{
+		id: 'schedule-1',
+		doctorId: 'doctor-1',
+		date: '2026-05-15',
+		slots: [
+			{ id: 'slot-1', time: '09:00', patientId: 'patient-1' },
+			{ id: 'slot-2', time: '10:00', patientId: 'patient-9' },
+			{ id: 'slot-3', time: '11:00', patientId: null },
+			{ id: 'slot-4', time: '14:00', patientId: 'patient-14' },
+		],
+	},
+	{
+		id: 'schedule-2',
+		doctorId: 'doctor-6',
+		date: '2026-05-15',
+		slots: [
+			{ id: 'slot-5', time: '09:00', patientId: 'patient-6' },
+			{ id: 'slot-6', time: '10:00', patientId: null },
+			{ id: 'slot-7', time: '11:00', patientId: 'patient-11' },
+			{ id: 'slot-8', time: '14:00', patientId: 'patient-20' },
+		],
+	},
+	{
+		id: 'schedule-3',
+		doctorId: 'doctor-2',
+		date: '2026-05-15',
+		slots: [
+			{ id: 'slot-9', time: '09:30', patientId: 'patient-2' },
+			{ id: 'slot-10', time: '10:30', patientId: 'patient-13' },
+			{ id: 'slot-11', time: '13:30', patientId: null },
+		],
+	},
+	{
+		id: 'schedule-4',
+		doctorId: 'doctor-4',
+		date: '2026-05-15',
+		slots: [
+			{ id: 'slot-12', time: '09:30', patientId: 'patient-4' },
+			{ id: 'slot-13', time: '10:30', patientId: 'patient-10' },
+			{ id: 'slot-14', time: '13:30', patientId: null },
+			{ id: 'slot-15', time: '15:30', patientId: 'patient-18' },
+		],
+	},
+	{
+		id: 'schedule-5',
+		doctorId: 'doctor-5',
+		date: '2026-05-15',
+		slots: [
+			{ id: 'slot-16', time: '09:30', patientId: 'patient-5' },
+			{ id: 'slot-17', time: '10:30', patientId: 'patient-17' },
+			{ id: 'slot-18', time: '13:30', patientId: null },
+		],
+	},
+	{
+		id: 'schedule-6',
+		doctorId: 'doctor-8',
+		date: '2026-05-15',
+		slots: [
+			{ id: 'slot-19', time: '09:30', patientId: 'patient-8' },
+			{ id: 'slot-20', time: '10:30', patientId: 'patient-15' },
+			{ id: 'slot-21', time: '13:30', patientId: null },
+		],
+	},
+	{
+		id: 'schedule-7',
+		doctorId: 'doctor-3',
+		date: '2026-05-15',
+		slots: [
+			{ id: 'slot-22', time: '09:30', patientId: 'patient-3' },
+			{ id: 'slot-23', time: '10:30', patientId: 'patient-12' },
+			{ id: 'slot-24', time: '13:30', patientId: 'patient-19' },
+		],
+	},
+	{
+		id: 'schedule-8',
+		doctorId: 'doctor-7',
+		date: '2026-05-15',
+		slots: [
+			{ id: 'slot-25', time: '09:30', patientId: 'patient-7' },
+			{ id: 'slot-26', time: '10:30', patientId: 'patient-16' },
+			{ id: 'slot-27', time: '13:30', patientId: null },
+		],
+	},
+]
+
+export const appointments = schedules.flatMap(schedule =>
+	schedule.slots
+		.filter(slot => slot.patientId)
+		.map(slot => ({
+			id: `appointment-${slot.id}`,
+			doctorId: schedule.doctorId,
+			patientId: slot.patientId,
+			date: schedule.date,
+			time: slot.time,
+			status: 'Booked',
+		})),
+)

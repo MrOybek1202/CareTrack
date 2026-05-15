@@ -1,7 +1,7 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import axios from 'axios';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import api from '../services/api';
 
-const AuthContext = createContext();
+const AuthContext = createContext(null);
 
 export const useAuth = () => useContext(AuthContext);
 
@@ -10,36 +10,41 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const storedUser = localStorage.getItem('user');
-    const token = localStorage.getItem('token');
-    
-    if (storedUser && token) {
-      setUser(JSON.parse(storedUser));
-      axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    const savedUser = localStorage.getItem('caretrackUser');
+    const savedToken = localStorage.getItem('caretrackToken');
+
+    if (savedUser && savedToken) {
+      setUser(JSON.parse(savedUser));
     }
+
     setLoading(false);
   }, []);
 
   const login = async (email, password) => {
-    const response = await axios.post('/api/auth/login', { email, password });
-    const { token, user } = response.data;
-    
-    localStorage.setItem('token', token);
-    localStorage.setItem('user', JSON.stringify(user));
-    axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-    setUser(user);
-    return user;
+    const response = await api.post('/auth/login', { email, password });
+    const { token, user: loggedUser } = response.data;
+
+    localStorage.setItem('caretrackToken', token);
+    localStorage.setItem('caretrackUser', JSON.stringify(loggedUser));
+    setUser(loggedUser);
+    window.dispatchEvent(new Event('caretrack-auth-changed'));
+
+    return loggedUser;
   };
 
   const logout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    delete axios.defaults.headers.common['Authorization'];
+    localStorage.removeItem('caretrackToken');
+    localStorage.removeItem('caretrackUser');
     setUser(null);
+    window.dispatchEvent(new Event('caretrack-auth-changed'));
+  };
+
+  const hasRole = (...roles) => {
+    return Boolean(user && roles.includes(user.role));
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, loading }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, hasRole }}>
       {children}
     </AuthContext.Provider>
   );

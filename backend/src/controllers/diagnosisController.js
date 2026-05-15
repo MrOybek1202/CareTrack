@@ -1,64 +1,90 @@
-import { diagnoses } from '../data/mockDb.js';
+import { diagnoses, patients } from '../data/mockDb.js';
+
+const addPatientInfo = (diagnosis) => {
+  const patient = patients.find((item) => item.id === diagnosis.patientId);
+
+  return {
+    ...diagnosis,
+    patient: patient || null
+  };
+};
 
 export const getDiagnoses = (req, res) => {
-  const { patientId } = req.query;
-  let filteredDiagnoses = [...diagnoses];
+  const severity = req.query.severity || '';
 
-  if (patientId) {
-    filteredDiagnoses = filteredDiagnoses.filter(d => d.patientId === patientId);
+  const result = diagnoses
+    .filter((diagnosis) => !severity || diagnosis.severity.toLowerCase() === severity.toLowerCase())
+    .map(addPatientInfo);
+
+  res.json(result);
+};
+
+export const getDiagnosisById = (req, res) => {
+  const diagnosis = diagnoses.find((item) => item.id === req.params.id);
+
+  if (!diagnosis) {
+    return res.status(404).json({ message: 'Diagnosis not found' });
   }
 
-  res.json(filteredDiagnoses);
+  res.json(addPatientInfo(diagnosis));
 };
 
 export const createDiagnosis = (req, res) => {
   const { icdCode, description, severity, patientId } = req.body;
-  
-  if (!icdCode || !patientId) {
-    return res.status(400).json({ message: 'ICD Code and Patient ID are required' });
+
+  if (!icdCode || !description || !severity || !patientId) {
+    return res.status(400).json({ message: 'All diagnosis fields are required' });
   }
 
-  const newDiagnosis = {
+  const patientExists = patients.some((patient) => patient.id === patientId);
+
+  if (!patientExists) {
+    return res.status(400).json({ message: 'Patient does not exist' });
+  }
+
+  const diagnosis = {
     id: Date.now().toString(),
     icdCode,
     description,
     severity,
     patientId,
-    date: new Date().toISOString()
+    createdAt: new Date().toISOString()
   };
 
-  diagnoses.push(newDiagnosis);
-  res.status(201).json(newDiagnosis);
+  diagnoses.unshift(diagnosis);
+  res.status(201).json(addPatientInfo(diagnosis));
 };
 
 export const updateDiagnosis = (req, res) => {
-  const { id } = req.params;
-  const { icdCode, description, severity } = req.body;
+  const diagnosis = diagnoses.find((item) => item.id === req.params.id);
 
-  const index = diagnoses.findIndex(d => d.id === id);
-  if (index === -1) {
+  if (!diagnosis) {
     return res.status(404).json({ message: 'Diagnosis not found' });
   }
 
-  diagnoses[index] = {
-    ...diagnoses[index],
-    icdCode: icdCode || diagnoses[index].icdCode,
-    description: description || diagnoses[index].description,
-    severity: severity || diagnoses[index].severity,
-    updatedAt: new Date().toISOString()
-  };
+  if (req.body.patientId) {
+    const patientExists = patients.some((patient) => patient.id === req.body.patientId);
 
-  res.json(diagnoses[index]);
+    if (!patientExists) {
+      return res.status(400).json({ message: 'Patient does not exist' });
+    }
+  }
+
+  diagnosis.icdCode = req.body.icdCode || diagnosis.icdCode;
+  diagnosis.description = req.body.description || diagnosis.description;
+  diagnosis.severity = req.body.severity || diagnosis.severity;
+  diagnosis.patientId = req.body.patientId || diagnosis.patientId;
+
+  res.json(addPatientInfo(diagnosis));
 };
 
 export const deleteDiagnosis = (req, res) => {
-  const { id } = req.params;
-  const index = diagnoses.findIndex(d => d.id === id);
-  
+  const index = diagnoses.findIndex((item) => item.id === req.params.id);
+
   if (index === -1) {
     return res.status(404).json({ message: 'Diagnosis not found' });
   }
 
-  const deletedDiagnosis = diagnoses.splice(index, 1);
-  res.json({ message: 'Diagnosis deleted successfully', diagnosis: deletedDiagnosis[0] });
+  diagnoses.splice(index, 1);
+  res.json({ message: 'Diagnosis deleted successfully' });
 };

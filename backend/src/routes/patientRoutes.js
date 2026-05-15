@@ -1,13 +1,27 @@
-import express from 'express';
-import { getPatients, getPatientById, createPatient, updatePatient, deletePatient } from '../controllers/patientController.js';
-import { authenticate, authorize } from '../middleware/authMiddleware.js';
+import express from 'express'
+import {
+	createPatient,
+	deletePatient,
+	getPatientById,
+	getPatients,
+	transferPatient,
+	updatePatient,
+} from '../controllers/patientController.js'
+import { protect } from '../middleware/authMiddleware.js'
+import { allowRoles } from '../middleware/roleMiddleware.js'
 
-const router = express.Router();
+const router = express.Router()
 
-router.get('/', authenticate, getPatients);
-router.get('/:id', authenticate, getPatientById);
-router.post('/', authenticate, authorize(['Admin', 'Clinician', 'Receptionist']), createPatient);
-router.put('/:id', authenticate, authorize(['Admin', 'Clinician']), updatePatient);
-router.delete('/:id', authenticate, authorize(['Admin']), deletePatient);
+router.get('/', protect, getPatients)
+router.get('/:id', protect, getPatientById)
+router.post(
+	'/',
+	protect,
+	allowRoles('admin', 'clinician', 'receptionist'),
+	createPatient,
+)
+router.put('/:id', protect, allowRoles('admin', 'clinician'), updatePatient)
+router.post('/:id/transfer', protect, allowRoles('admin'), transferPatient)
+router.delete('/:id', protect, allowRoles('admin'), deletePatient)
 
-export default router;
+export default router
